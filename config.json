@@ -1,0 +1,14 @@
+{
+  "vocab_size": 20000,
+  "max_seq_len": 50,
+  "embedding_dim": 100,
+  "lstm_units": 128,
+  "gru_units": 128,
+  "dropout_rate": 0.4,
+  "recurrent_dropout": 0.2,
+  "batch_size": 64,
+  "epochs": 20,
+  "learning_rate": 0.001,
+  "num_classes": 3,
+  "use_glove": true
+}
