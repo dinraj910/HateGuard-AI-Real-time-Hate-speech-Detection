@@ -12,12 +12,12 @@ app = Flask(__name__)
 CORS(app)
 
 # ---------------------------------------------------------------------------
-# Paths
+# Paths — resolve relative to this file to avoid cwd issues
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.abspath(os.path.join(BASE_DIR, '..', '..'))
+PROJECT_DIR = os.path.abspath(os.path.join(BASE_DIR, os.pardir, os.pardir))
 MODELS_DIR = os.path.join(PROJECT_DIR, 'models')
-VOCAB_PATH = os.path.join(BASE_DIR, 'vocab.json')
+VOCAB_PATH = os.path.join(PROJECT_DIR, 'vocab.json')
 
 # ---------------------------------------------------------------------------
 # Config — must match training exactly
