@@ -1,0 +1,8 @@
+flask>=3.0
+flask-cors>=4.0
+tensorflow>=2.15
+numpy>=1.24
+pandas>=2.0
+emoji>=2.8
+datasets>=2.14
+scikit-learn>=1.3
