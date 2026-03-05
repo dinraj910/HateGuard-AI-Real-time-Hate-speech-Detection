@@ -321,6 +321,20 @@ The web app simulates how platforms like Instagram and Twitter would use this mo
   <img src="https://img.shields.io/badge/Real%20World-Social%20Media%20Use%20Case-10b981?style=for-the-badge" alt="Real World"/>
 </p>
 
+### 🧠 How It Handles All Three Languages
+
+The model was trained on English tweets. When a comment arrives, here's exactly what happens depending on the language:
+
+| Language | Example | How the Model Handles It |
+|:---------|:--------|:------------------------|
+| 🇬🇧 **English** | *"I hate you, you worthless piece of trash"* | Knows almost every word. Understands meaning directly. Classifies with high confidence. |
+| 🔤 **Manglish** | *"ninte mone thendi aanu"* | Malayalam meaning in English letters. Model doesn't know words like "thendi" (→ unknown token), but Manglish comments often mix in real English words ("die", "ugly", "face"). It reads the pattern — unknowns surrounding aggressive English words — and flags it. |
+| 🌏 **Malayalam Script** | *"നീ ഒരു തെണ്ടി ആണ്"* | Every character is unknown to the model — zero Malayalam in its vocabulary. It relies on surrounding signals: punctuation, emoji, exclamation marks around those unknowns. Not designed for this, but catches obvious cases. |
+
+> **The one-liner:** English works because the model was trained on it. Manglish works because Malayalam meaning written in English letters still contains recognizable English words. Malayalam script is best-effort — every character is unknown, so the model reads punctuation and emoji signals around those unknown tokens.
+
+---
+
 ### 🔤 What is Manglish?
 
 > Manglish is how millions of Keralites write online — Malayalam meaning, but typed in English script. It contains culturally-specific insults, slurs, and threat phrases that **no English-only model can detect**. For example:
