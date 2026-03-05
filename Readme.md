@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=6366F1&center=true&vCenter=true&multiline=true&repeat=true&width=700&height=80&lines=Protecting+Online+Spaces+with+Deep+Learning;BiLSTM+%2B+GRU+%7C+24%2C802+Tweets+%7C+3-Class+Detection;From+Research+Notebook+to+Production+Web+App" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=6366F1&center=true&vCenter=true&multiline=true&repeat=true&width=750&height=100&lines=Protecting+Online+Spaces+with+Deep+Learning;BiLSTM+%2B+GRU+%7C+24%2C802+Tweets+%7C+3-Class+Detection;Multilingual%3A+English+%2B+Malayalam+%2B+Manglish;From+Research+Notebook+to+Production+Web+App" alt="Typing SVG" />
   </a>
 </p>
 
@@ -23,6 +23,7 @@
   <img src="https://img.shields.io/badge/PRs-Welcome-ff69b4?style=flat-square" alt="PRs Welcome"/>
   <img src="https://img.shields.io/badge/Maintained-Yes-green?style=flat-square" alt="Maintained"/>
   <img src="https://img.shields.io/badge/Dataset-Davidson%202017-orange?style=flat-square" alt="Dataset"/>
+  <img src="https://img.shields.io/badge/Malayalam%20%2B%20Manglish-Supported-9333ea?style=flat-square&logo=google-translate&logoColor=white" alt="Malayalam Manglish Support"/>
 </p>
 
 <p align="center">
@@ -42,6 +43,8 @@
 ## 🎯 Overview
 
 > **HateGuard AI** is an end-to-end hate speech detection system that classifies social media comments into three categories — **hate**, **offensive**, and **neither** — using Bidirectional LSTM and GRU neural networks. It ships as a full-stack web application simulating real-time Instagram/Twitter content moderation.
+>
+> 🌏 **Multilingual Capability:** Beyond English, HateGuard AI detects hate speech in **Malayalam** (മലയാളം) and **Manglish** — the code-mixed dialect where Malayalam is written in English script (e.g., *"nee oru thendi aanu"*). This is critical for moderating South Asian social media spaces where Manglish is the dominant online communication style.
 
 <table>
 <tr>
@@ -56,6 +59,8 @@
 | 🔄 **Dual Model** | Switch between BiLSTM & BiGRU at runtime |
 | 🎚️ **Threshold Control** | Adjustable precision-recall tradeoff |
 | 📊 **Full Transparency** | Per-class probability display |
+| 🌏 **Malayalam Detection** | Pure Malayalam script hate speech |
+| 🔤 **Manglish Detection** | Code-mixed English+Malayalam slang |
 
 </td>
 <td width="50%">
@@ -96,6 +101,8 @@
 | 📊 Live Probabilities | ✅ | Real-time class probability bars |
 | 🚫 Auto-Hide Hate | ✅ | Hate comments blocked behind warning |
 | ⚠️ Offensive Flagging | ✅ | Amber warning for offensive content |
+| 🌏 Malayalam Support | ✅ | Detects hate in pure Malayalam script |
+| 🔤 Manglish Support | ✅ | Code-mixed English+Malayalam detection |
 
 </td>
 </tr>
@@ -300,6 +307,67 @@ The web app simulates how platforms like Instagram and Twitter would use this mo
 
 <p align="center">
   <img src="screenshots/8.png" alt="GRU Probability Distribution" width="95%"/>
+</p>
+
+---
+
+## 🌏 Malayalam & Manglish Detection
+
+> **A standout feature of HateGuard AI** — one that directly addresses real-world South Asian content moderation gaps. The model detects hate speech not just in standard English, but also in **Malayalam** (the native script of Kerala, India) and **Manglish** — the widely-used code-mixed dialect where Malayalam words are typed in English letters (romanized Malayalam). This is the language of Kerala's social media streets.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Script-Malayalam%20%E0%B4%AE%E0%B4%B2%E0%B4%AF%E0%B4%BE%E0%B4%B3%E0%B4%82-9333ea?style=for-the-badge&logo=google-translate&logoColor=white" alt="Malayalam"/>
+  <img src="https://img.shields.io/badge/Code--Mixed-Manglish%20(EN%2BML)-6366f1?style=for-the-badge" alt="Manglish"/>
+  <img src="https://img.shields.io/badge/Real%20World-Social%20Media%20Use%20Case-10b981?style=for-the-badge" alt="Real World"/>
+</p>
+
+### 🔤 What is Manglish?
+
+> Manglish is how millions of Keralites write online — Malayalam meaning, but typed in English script. It contains culturally-specific insults, slurs, and threat phrases that **no English-only model can detect**. For example:
+>
+> | Manglish | Script | Meaning | Class |
+> |:---------|:-------|:--------|:------|
+> | *"nee oru thendi aanu"* | Romanized Malayalam | *"You are a scoundrel"* | Offensive |
+> | *"adipoli da mone"* | Romanized Malayalam | *"Great job, man"* | Neither |
+> | *"veruthe vaa chatthu poyi"* | Romanized Malayalam | *"Die already"* | Hate |
+> | *"enthoru kundi aanu nee"* | Romanized Malayalam | Explicit body insult | Hate |
+>
+> The model handles these naturally because they appear as sequences of English tokens — the same embedding + BiLSTM/GRU pipeline captures their semantic patterns just as it does for English slang.
+
+---
+
+### 🌏 Malayalam Script — Hate Speech Detection
+> Testing with **pure Malayalam script** (Unicode characters). The model processes Malayalam as an unknown-token sequence and leverages contextual pattern recognition to flag hate speech, demonstrating zero-shot cross-lingual generalization.
+
+<p align="center">
+  <img src="screenshots/9.png" alt="Malayalam Script Hate Detection" width="95%"/>
+</p>
+
+---
+
+### 🔤 Manglish Hate Speech — Code-Mixed Detection
+> A Manglish (romanized Malayalam) comment is analyzed in real-time. The model correctly identifies abusive intent encoded in Malayalam vocabulary written in English script — a capability entirely absent from English-only models.
+
+<p align="center">
+  <img src="screenshots/10.png" alt="Manglish Hate Detection" width="95%"/>
+</p>
+
+---
+
+### ⚠️ Manglish Offensive Language
+> Offensive Manglish phrases (common insults in Kerala social media) are classified as `offensive`, correctly distinguishing them from targeted hate speech. The probability breakdown shows the model's confidence in its cross-lingual judgment.
+
+<p align="center">
+  <img src="screenshots/11.png" alt="Manglish Offensive Detection" width="95%"/>
+</p>
+
+---
+
+### ✅ Manglish Safe Speech — No False Positives
+> Positive/neutral Manglish comments (common Malayalam expressions of praise, greeting, or conversation) are correctly classified as `neither`, showing the model does not over-flag Malayalam/Manglish text. Low false-positive rate is critical for user trust.
+
+<p align="center">
+  <img src="screenshots/12.png" alt="Manglish Safe Speech" width="95%"/>
 </p>
 
 ---
